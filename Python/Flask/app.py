@@ -51,6 +51,55 @@ def add_task():
     
     # 5. Lái người dùng quay về trang chủ
     return redirect(url_for("hello_world"))
+# --- THÊM ROUTE MỚI: (DELETE) ---
+@app.route("/delete/<task_name>", methods=["POST"])
+def delete_task(task_name):
+    # 1. Tải danh sách cũ
+    tasks = load_tasks()
+    
+    # 2. Xóa task (nếu nó tồn tại)
+    if task_name in tasks:
+        tasks.remove(task_name)
+    
+    # 3. Lưu lại danh sách mới vào file JSON
+    save_tasks(tasks)
+    
+    # 4. Lái người dùng quay về trang chủ
+    return redirect(url_for("hello_world"))
+# --- THÊM ROUTE MỚI: (UPDATE) ---
+@app.route("/edit/<old_task_name>", methods=["GET", "POST"])
+def edit_task(old_task_name):
+    
+    if request.method == "POST":
+        # --- PHẦN 1: XỬ LÝ KHI NGƯỜI DÙNG NHẤN "LƯU" ---
+        
+        # 1. Lấy tên mới từ form
+        new_task_name = request.form["new_task_name"]
+        
+        # 2. Tải danh sách
+        tasks = load_tasks()
+        
+        # 3. Tìm vị trí (index) của task cũ
+        try:
+            # Dùng .index() để tìm xem task cũ nằm ở vị trí nào
+            index_to_update = tasks.index(old_task_name)
+            
+            # 4. Cập nhật list tại vị trí đó
+            tasks[index_to_update] = new_task_name
+            
+            # 5. Lưu lại file
+            save_tasks(tasks)
+        except ValueError:
+            pass # (Nếu vì lý do gì đó không tìm thấy task, bỏ qua)
+            
+        # 6. Quay về trang chủ
+        return redirect(url_for("hello_world"))
+
+    else:
+        # --- PHẦN 2: XỬ LÝ KHI NGƯỜI DÙNG BẤM "SỬA" ---
+        # Chỉ đơn giản là hiển thị trang edit.html
+        # và truyền tên task cũ vào
+        return render_template("edit.html", task_cu=old_task_name)
 # --- Chạy máy chủ ---
 if __name__ == "__main__":
     app.run(debug=True)

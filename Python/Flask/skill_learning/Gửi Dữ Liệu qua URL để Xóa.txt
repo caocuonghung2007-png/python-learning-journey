@@ -1,0 +1,7 @@
+Làm thế nào để máy chủ biết bạn muốn xóa task nào? Chúng ta sẽ gửi tên task đó qua một "route động", giống như cách bạn chào /hello/Hung.
+
+Chúng ta sẽ tạo một route: @app.route("/delete/<task_name>")
+
+Khi người dùng nhấn "Xóa" bên cạnh "Buy milk", trình duyệt sẽ đi đến .../delete/Buy milk.
+
+Hàm của chúng ta sẽ nhận "Buy milk" và xóa nó khỏi danh sách.

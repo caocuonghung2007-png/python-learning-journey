@@ -1,0 +1,6 @@
+Kỹ Thuật Thứ 4:(trong 4 kỹ thuật (Create/Read/Delete/Update))
+Chúng ta sẽ tạo một "route" (con đường) mới hỗ trợ cả 2 phương thức:
+
+GET /edit/<ten_task_cu>: Khi người dùng bấm nút "Sửa", trình duyệt dùng GET để yêu cầu trang edit.html.
+
+POST /edit/<ten_task_cu>: Khi người dùng nhấn nút "Lưu" trên trang edit.html, trình duyệt dùng POST để gửi dữ liệu mới về.
