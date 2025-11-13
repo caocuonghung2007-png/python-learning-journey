@@ -1,0 +1,12 @@
+Kỹ Thuật Mới
+HTML <form>:
+Đây là cách bạn tạo một "biểu mẫu" (ô nhập liệu, nút bấm) trong HTML.
+
+Phương thức POST: 
+Khi bạn gửi dữ liệu (thay vì chỉ yêu cầu trang), bạn dùng phương thức POST. Chúng ta phải nói cho "route" (con đường) của Flask biết là nó được phép nhận POST: @app.route("/add", methods=["GET", "POST"])
+
+Đối tượng request: 
+Để đọc dữ liệu người dùng vừa gửi, chúng ta phải import một "gián điệp" tên là request: from flask import Flask, render_template, request Sau đó, chúng ta dùng: new_task = request.form["ten_o_input"]
+
+Hàm redirect: 
+Sau khi thêm task xong, chúng ta không muốn ở lại trang /add. Chúng ta muốn "lái" người dùng quay trở lại trang chủ (/) để xem danh sách mới. Chúng ta cần: from flask import redirect, url_for Và dùng: return redirect(url_for("hello_world")) (lái về hàm hello_world, tức là trang /).

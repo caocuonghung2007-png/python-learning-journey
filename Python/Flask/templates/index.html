@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Đây là trang chủ</h1>
+    
+    <h2>Danh sách công việc của tôi:</h2>
+    <ul>
+        {% for mot_viec in tasks_list %}
+            <li>{{ mot_viec }}</li>
+        {% endfor %}
+    </ul>
+    <hr> 
+    <h2>Thêm công việc mới:</h2>
+    
+    <form action="/add" method="POST">
+        <label>Tên công việc:</label>
+        
+        <input type="text" name="task_name">
+        
+        <button type="submit">Thêm!</button>
+    </form>
+</body>
+</html>

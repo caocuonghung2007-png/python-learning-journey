@@ -1,0 +1,14 @@
+<!--Bạn không thể dùng for task in tasks: của Python trong HTML.
+ Nhưng Flask sử dụng một "ngôn ngữ mẫu" tên là Jinja2, có cú pháp gần giống:-->
+ 
+ <ul>
+    {% for task in my_task_list %}
+        <li>{{ task }}</li>
+    {% endfor %}
+</ul>
+
+<!--
+{% for ... %}: Bắt đầu vòng lặp
+<li>{{ task }}</li>: In ra từng "task"
+{% endfor %}: Kết thúc vòng lặp
+-->
